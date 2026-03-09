@@ -1,0 +1,450 @@
+/* This makes sure the whole page fills the screen
+   and stops the browser from scrolling */
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+
+/* This is the main wrapper around your whole app */
+.app-container {
+  height: 100vh;                 
+  width: 100vw;                  
+  background: linear-gradient(to bottom, #f0d9ff, #e7c8ff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+
+/* Shows uploaded file name */
+.file-name {
+  font-weight: 600;
+  color: #5a1a80;
+  word-break: break-word;
+}
+
+
+/* Big app title styling */
+.app-title {
+  font-size: 44px;
+  font-weight: 800;
+  color: #7a0099;
+  text-align: center;
+  margin: 4px 0 10px 0;
+  flex-shrink: 0;
+}
+
+
+/* Each sentence line in transcript */
+.line {
+  padding: 6px 8px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+
+/* The pink highlighted sentence */
+.line-active {
+  background: hotpink !important;
+  color: #111 !important;
+  font-weight: 600;
+}
+
+
+/* Main book layout container */
+.book-container {
+  width: 92%;
+  max-width: 1150px;
+  flex: 1;
+  min-height: 0;
+  background: #ffb7d5;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  overflow: hidden;
+}
+
+
+/* Left and right page sizes */
+.page.left { flex: 0.95; }
+.page.right { flex: 1.25; }
+
+
+/* Makes pages stack content vertically */
+.page {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Scrollable text area inside right page */
+.text-display {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+
+/* Page card styling */
+.page {
+  flex: 1;
+  background: white;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+  min-height: 0;
+  overflow: hidden;
+  color: #2d0052;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Force text color consistency */
+.page *,
+.text-display,
+.process-text,
+.chunk-label {
+  color: #2d0052 !important;
+}
+
+
+/* Upload area layout */
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+
+/* Upload button styling */
+.file-btn {
+  background: #d88fc5;
+  color: white;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+
+/* Drag and drop box */
+.drop-zone {
+  border: 2px dashed #666;
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 14px;
+  width: 90%;
+  text-align: center;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+
+/* Convert button */
+.convert-btn {
+  margin-top: 6px;
+  background: #c84ca8;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+
+/* Transcript text box */
+.text-display {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+
+/* Progress text above progress bar */
+.process-text {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+
+/* Progress bar background */
+.progress-bar {
+  width: 100%;
+  background: #ddd;
+  border-radius: 10px;
+  height: 12px;
+  margin-top: 8px;
+}
+
+
+/* Purple fill inside progress bar */
+.progress-fill {
+  height: 100%;
+  background: #9333ea;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+
+/* Small chunk label text */
+.chunk-label {
+  text-align: center;
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+
+/* Audio section wrapper */
+.audio-section {
+  width: 100%;
+  text-align: center;
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+
+
+/* Audio title */
+.audio-section h3 {
+  color: #2d0052;
+  font-size: 20px;
+  margin: 6px 0;
+}
+
+
+/* Row holding audio controls */
+.audio-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+
+/* Pink pill background behind audio controls */
+.audio-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #d88fc5;
+  border-radius: 999px;
+  padding: 10px 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+
+/* Play/pause button */
+.audio-btn {
+  background: rgba(255,255,255,0.25);
+  border: none;
+  color: white;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+
+/* Time text */
+.audio-time {
+  color: white !important;
+  font-weight: 700;
+  font-size: 14px;
+  min-width: 44px;
+  text-align: center;
+}
+
+
+/* Audio slider styling */
+.audio-slider {
+  width: 320px;
+  max-width: 45vw;
+  accent-color: #c84ca8;
+  cursor: pointer;
+}
+
+
+/* Speed control pill */
+.speed-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #d88fc5;
+  border-radius: 999px;
+  padding: 10px 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+
+/* Speed label text */
+.speed-label {
+  color: white !important;
+  font-weight: 800;
+}
+
+
+/* Speed dropdown */
+.speed-select {
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.25);
+  color: white;
+  font-weight: 800;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+
+/* Download button styling */
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #d88fc5;
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: white;
+  text-decoration: none;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+
+/* Error message styling */
+.error {
+  color: red;
+  margin-top: 8px;
+  text-align: center;
+}
+
+
+/* Dark mode background */
+body.dark {
+  background: #0f0f14;
+}
+
+
+/* Dark mode app container */
+body.dark .app-container {
+  background: linear-gradient(to bottom, #151527, #10101d);
+}
+
+
+/* Dark mode book */
+body.dark .book-container {
+  background: #2a1630;
+}
+
+
+/* Dark mode page */
+body.dark .page {
+  background: #171723;
+  color: #f2e9ff;
+}
+
+
+/* Force text light in dark mode */
+body.dark .page * {
+  color: #f2e9ff !important;
+}
+
+
+/* Dark mode transcript box */
+body.dark .text-display {
+  background: #13131c;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+
+/* Dark mode drop zone */
+body.dark .drop-zone {
+  background: #12121a;
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ddd;
+}
+
+
+/* Dark mode highlight */
+body.dark .line-active {
+  background: hotpink !important;
+  color: #111 !important;
+}
+
+
+/* Dark mode audio bar */
+body.dark .audio-bar {
+  background: #1a1a26;
+}
+
+
+/* Top row layout (title + dark mode button) */
+.top-row {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+
+/* Rounded pill button */
+.pill-btn {
+  background: #d88fc5;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+
+/* Slight hover effect */
+.pill-btn:hover {
+  filter: brightness(0.95);
+}
+
+
+/* Small helper text under transcript */
+.hint-text {
+  font-size: 12px;
+  margin-top: 8px;
+  opacity: 0.75;
+}
+
+
+/* Tiny press animation when tapping sentence */
+.line {
+  transition: transform 0.05s ease, background 0.2s ease;
+}
+
+.line:active {
+  transform: scale(0.995);
+}
